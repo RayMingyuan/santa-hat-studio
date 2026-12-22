@@ -4,6 +4,8 @@
 
 Add a Santa hat to a portrait, a pet photo, or a pixel art avatar. Detection, editing, and export all run in your browser. Your images stay on your device, and the app works offline.
 
+![Santa Hat Studio preview](./preview.png)
+
 ## Quick start
 
 Download and extract the project, then open `index.html` in your browser. No installation is required. The interface defaults to English. Use the menu in the top-right corner to choose from 15 languages.
