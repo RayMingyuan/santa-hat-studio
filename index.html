@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="title">Santa Hat Studio · Avatar Maker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 115 2c-1 1-2 1-2 3m0 3v.1"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 14v5a1 1 0 001 1h14a1 1 0 001-1v-5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 113 9M4 4v6h6"/></symbol>
+    <symbol id="compareIcon" viewBox="0 0 24 24"><path d="M12 2v20M9 5H5a2 2 0 00-2 2v10a2 2 0 002 2h4M15 5h4a2 2 0 012 2v10a2 2 0 01-2 2h-4"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4c1.4 7 1.9 7.6 8 9-6.1 1.4-6.6 2-8 9-1.4-7-1.9-7.6-8-9 6.1-1.4 6.6-2 8-9ZM19 2v6m-3-3h6M4 3v3M2.5 4.5h3"/></symbol>
+    <symbol id="star" viewBox="0 0 40 40"><path fill="#f5b731" stroke="none" d="M20 0Q23 17 38 20Q23 22 20 40Q17 23 2 20Q17 18 20 0"/></symbol>
+    <symbol id="holly" viewBox="0 0 75 66">
+      <path fill="#168260" d="M33 53Q27 33 8 33Q13 24 0 13Q16 19 21 7Q22 21 34 20Q29 29 40 45"/>
+      <path fill="#0f6049" d="M40 51Q43 31 34 20Q47 18 49 3Q55 17 69 12Q59 22 70 30Q52 29 46 50"/>
+      <path stroke="#94c687" stroke-width="2" d="M35 45 16 23m28 17 9-21"/>
+      <g fill="#ea3b37" stroke="#95242a" stroke-width="1"><circle cx="33" cy="42" r="9"/><circle cx="49" cy="42" r="9"/><circle cx="41" cy="55" r="9"/></g>
+      <path stroke="white" stroke-width="3" d="m29 40 2-2m14 2 2-2m-10 15 2-2"/>
+    </symbol>
+  </svg>
+  <header><nav>
+    <div class="brand"><canvas width="108" height="72" id="logo"></canvas><span data-i18n="brand">Santa Hat Studio</span></div>
+    <span class="privacy"><svg><use href="#lock"/></svg><span data-i18n="privacy">Images stay on your device</span></span>
+    <button id="help" data-label="help"><svg><use href="#info"/></svg><span data-i18n="help">Help</span></button>
+    <label class="language">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <select id="language" data-label="language" aria-label="Language">
+        <option lang="zh-CN" value="zh-CN">简体中文</option>
+        <option lang="zh-TW" value="zh-TW">繁體中文</option>
+        <option lang="en" value="en" selected>English</option>
+        <option lang="ja" value="ja">日本語</option>
+        <option lang="ko" value="ko">한국어</option>
+        <option lang="es" value="es">Español</option>
+        <option lang="pt" value="pt">Português</option>
+        <option lang="ru" value="ru">Русский</option>
+        <option lang="vi" value="vi">Tiếng Việt</option>
+        <option lang="tr" value="tr">Türkçe</option>
+        <option lang="id" value="id">Bahasa Indonesia</option>
+        <option lang="fr" value="fr">Français</option>
+        <option lang="de" value="de">Deutsch</option>
+        <option lang="it" value="it">Italiano</option>
+        <option lang="th" value="th">ไทย</option>
+      </select>
+    </label>
+  </nav></header>
+  <main>
+    <div class="intro">
+      <h1><svg class="sprig"><use href="#holly"/></svg><b id="lead">Add a </b><span><b data-i18n="hat">Santa Hat</b><svg viewBox="0 0 160 12"><path d="M3 9 Q70 -1 155 6" stroke="#ef4941" stroke-width="4"/></svg></span><b id="tail"></b><svg class="star"><use href="#star"/></svg><svg class="small"><use href="#star"/></svg></h1>
+      <div class="sides" id="mode" role="group" data-label="mode" aria-label="Placement mode">
+        <button data-value="head"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0116 0"/></svg><span data-i18n="head">Fit to head</span></button>
+        <button data-value="corner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 14L14 3M3 9l6-6"/></svg><span data-i18n="corner">Corner hat</span></button>
+      </div>
+    </div>
+    <div class="editor">
+      <section class="preview">
+        <div id="headHint"><svg><use href="#spark"/></svg><span data-i18n="hint">Detects people, pets and which way they face</span></div>
+        <div id="placement" class="sides" role="group" data-label="placement" aria-label="Corner position" hidden>
+          <button data-value="left"><svg viewBox="0 0 24 24"><path d="M5 15V5h10M5 5l14 14"/></svg><span data-i18n="topLeft">Top left</span></button>
+          <button data-value="right"><svg viewBox="0 0 24 24"><path d="M19 15V5H9m10 0L5 19"/></svg><span data-i18n="topRight">Top right</span></button>
+        </div>
+        <div id="stage">
+          <canvas id="base" aria-hidden="true"></canvas>
+          <canvas id="photo" data-label="preview" aria-label="Preview. Drag the hat to move it." tabindex="0"></canvas>
+          <button id="compare"><svg><use href="#compareIcon"/></svg><span data-i18n="compare">Hold to compare</span></button>
+          <div id="status" role="status" hidden></div>
+        </div>
+        <div class="avatar">
+          <canvas id="thumbnail" width="96" height="96" aria-hidden="true"></canvas>
+          <div class="sides" id="shape" role="group" data-label="shape" aria-label="Avatar preview">
+            <button data-value="original"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/></svg><span data-i18n="original">Original</span></button>
+            <button data-value="round"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span data-i18n="round">Circle (X)</span></button>
+          </div>
+        </div>
+        <p id="cropNote" data-i18n="cropNote" hidden>Centered square PNG with a circular preview.</p>
+        <div id="background" role="group" aria-labelledby="backgroundTitle" hidden>
+          <h3 id="backgroundTitle" data-i18n="background">Background</h3>
+          <div class="swatches">
+            <button data-color="" data-label="transparent" aria-label="Transparent"></button>
+            <button data-color="#ffffff" data-label="bgWhite" aria-label="White"></button>
+            <button data-color="#202938" data-label="bgDark" aria-label="Charcoal"></button>
+            <button data-color="#bde5ff" data-label="bgBlue" aria-label="Sky blue"></button>
+            <button data-color="#ffedcd" data-label="bgCream" aria-label="Cream"></button>
+            <button data-color="#c52d3d" data-label="bgRed" aria-label="Red"></button>
+            <button data-color="#11614c" data-label="bgGreen" aria-label="Green"></button>
+            <label class="customColor">
+              <input id="customColor" type="color" value="#ffafca" data-label="customColor" aria-label="Custom color">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>
+            </label>
+          </div>
+          <div class="colorTools">
+            <input id="hexColor" type="text" placeholder="#RRGGBB" spellcheck="false" autocomplete="off"
+              aria-label="HEX" aria-describedby="colorError">
+            <button id="recentColor" data-label="recentColor" aria-label="Last custom color" hidden></button>
+            <button id="clearBackground" data-i18n="clearBackground">Restore transparency</button>
+          </div>
+          <p id="colorError" role="alert" hidden></p>
+        </div>
+        <div class="actions">
+          <input hidden id="file" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif,image/bmp,image/heic,image/heif,.heic,.heif,.avif,.webp,.png,.jpg,.jpeg,.bmp,.gif">
+          <button class="primary" id="uploadBtn"><svg><use href="#upload"/></svg><span data-i18n="upload">Upload image</span></button>
+          <span data-i18n="drop">or drop or paste an image</span>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="row title"><h2><svg><use href="#settings"/></svg><span id="panelTitle">Hat settings</span></h2><button id="restore"><svg><use href="#reset"/></svg><span data-i18n="reset">Reset</span></button></div>
+        <div class="group">
+          <h3><span data-i18n="style">Hat style</span></h3>
+          <div class="styles" id="style" role="group" data-label="style" aria-label="Hat style">
+            <button data-value="auto"><svg><use href="#spark"/></svg><span data-i18n="auto">Auto</span></button>
+            <button data-value="classic"><canvas width="112" height="68"></canvas><span data-i18n="classic">Classic</span></button>
+            <button data-value="pixel"><canvas width="100" height="60"></canvas><span data-i18n="pixel">Pixel</span></button>
+            <button data-value="elf"><canvas width="150" height="90"></canvas><span data-i18n="elf">Elf bell</span></button>
+            <button data-value="snow"><canvas width="150" height="90"></canvas><span data-i18n="snow">Snow knit</span></button>
+            <button data-value="deer"><canvas width="150" height="90"></canvas><span data-i18n="deer">Reindeer</span></button>
+            <button data-value="bow"><canvas width="150" height="90"></canvas><span data-i18n="bow">Bow</span></button>
+            <button data-value="night"><canvas width="150" height="90"></canvas><span data-i18n="night">Starry</span></button>
+          </div>
+        </div>
+        <div class="group">
+          <h3><span data-i18n="side">Hat tip direction</span></h3>
+          <div class="sides" id="side" role="group" data-label="side" aria-label="Hat tip direction">
+            <button data-value="auto"><span data-i18n="auto">Auto</span></button><button data-value="left"><span data-i18n="left">Left</span></button><button data-value="right"><span data-i18n="right">Right</span></button>
+          </div>
+        </div>
+        <div class="slider"><label for="size"><span data-i18n="size">Hat size</span></label><output for="size"></output><input type="range" id="size" min="25" max="190" value="100"></div>
+        <div class="slider"><label for="angle"><span data-i18n="angle">Rotation</span></label><output for="angle"></output><input type="range" id="angle" min="-60" max="60" value="0"></div>
+        <div class="tip"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg><span data-i18n="tip">Drag the hat in the preview to move it</span></div>
+        <div class="export">
+          <button class="primary" id="save"><svg><use href="#download"/></svg><span data-i18n="save">Download PNG</span></button>
+          <button id="showImage"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M3 18l5-5 4 4 4-6 5 7"/></svg><span data-i18n="showImage">Save image</span></button>
+          <p id="saveNote" role="status" hidden></p>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <div class="greeting"><i></i><svg><use href="#star"/></svg> <span data-i18n="greeting">Merry Christmas</span> <svg><use href="#star"/></svg><i></i></div>
+      <a href="https://github.com/RayMingyuan/santa-hat-studio/" target="_blank" rel="noopener noreferrer">
+        <strong>GitHub</strong> RayMingyuan/santa-hat-studio
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+      </a>
+    </footer>
+  </main>
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <h2 id="helpTitle"><span data-i18n="help">Help</span></h2>
+    <p data-i18n="guide1">Choose, drop or paste a still image. Supported formats include PNG, JPEG, WebP and AVIF, depending on your browser.</p>
+    <p data-i18n="guide2">Fit to head finds the main person or animal and points the hat tip away from the face. Position and direction are approximate for animals, illustrations and pixel art.</p>
+    <p data-i18n="guide3">Corner hat places the brim diagonally across the top left or top right corner. Select it before uploading to skip detection.</p>
+    <p data-i18n="guide4">Each mode keeps its own edits for the current image. A new image keeps only your mode and corner selection.</p>
+    <p data-i18n="guide5">Drag the hat or focus the preview and use the arrow keys. Hold the compare button to see the original. Reset restores the defaults for this mode.</p>
+    <p data-i18n="gestures">Pinch and twist to resize and rotate. Double-tap to reset the position.</p>
+    <p data-i18n="guide6">The download is a PNG. Images over 4096 pixels on the longer side are scaled down proportionally. All processing happens in your browser.</p>
+    <button class="primary" data-close><span data-i18n="ok">Got it</span></button>
+  </dialog>
+  <dialog id="imageDialog" aria-labelledby="imageTitle">
+    <h2 id="imageTitle" data-i18n="showImage">Save image</h2>
+    <img id="resultImage" alt="PNG">
+    <p data-i18n="saveHint">Long-press or right-click the image to save it.</p>
+    <p id="resultNote" role="status" hidden></p>
+    <div class="dialogActions">
+      <button class="primary" id="share" hidden><svg><use href="#upload"/></svg><span data-i18n="share">Share</span></button>
+      <button data-close data-i18n="ok">Got it</button>
+    </div>
+  </dialog>
+  <script src="art.js"></script><script src="detect.js"></script><script src="i18n.js"></script><script src="app.js"></script>
+  <script src="gestures.js"></script><script src="image-io.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,22 @@
+{
+  "name": "christmas-hat",
+  "version": "0.0.0",
+  "private": true,
+  "files": ["index.html", "style.css", "app.js", "gestures.js", "image-io.js", "art.js", "detect.js", "i18n.js", "vendor/"],
+  "scripts": {
+    "prepare": "node prepare.cjs",
+    "test": "node test.cjs",
+    "test:chrome": "node test.cjs --chrome",
+    "test:edge": "node test.cjs --edge",
+    "test:firefox": "node test.cjs --firefox",
+    "test:webkit": "node test.cjs --webkit",
+    "test:mobile": "node test.cjs --mobile",
+    "test:all": "node test.cjs --all"
+  },
+  "devDependencies": {
+    "@vladmandic/human": "3.3.6",
+    "@tensorflow/tfjs-backend-wasm": "4.22.0",
+    "playwright-core": "1.66.1"
+  }
+}
+
