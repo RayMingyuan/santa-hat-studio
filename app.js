@@ -192,7 +192,6 @@ function sync() {
     button.setAttribute('aria-pressed', button.dataset.value === editor.mode);
   for (const button of $('placement').children)
     button.setAttribute('aria-pressed', button.dataset.value === editor.placement);
-  $('stage').classList.toggle('right-corner', corner && editor.placement === 'right');
   updateIcons();
   for (const group of ['style', 'side']) {
     for (const button of $(group).children)

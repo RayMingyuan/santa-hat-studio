@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="title">Santa Hat Studio · Avatar Maker</title>
+  <meta name="description" content="Add a Santa hat to portraits, pet photos, and avatars. Detection, editing, and PNG export all run in your browser, so images stay on your device.">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -68,7 +70,7 @@
         <div id="stage">
           <canvas id="base" aria-hidden="true"></canvas>
           <canvas id="photo" data-label="preview" aria-label="Preview. Drag the hat to move it." tabindex="0"></canvas>
-          <button id="compare"><svg><use href="#compareIcon"/></svg><span data-i18n="compare">Hold to compare</span></button>
+          <button id="compare" data-label="compare" aria-label="Hold to compare"><svg aria-hidden="true"><use href="#compareIcon"/></svg></button>
           <div id="status" role="status" hidden></div>
         </div>
         <div class="avatar">

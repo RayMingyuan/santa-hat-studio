@@ -2,7 +2,7 @@
   "name": "christmas-hat",
   "version": "0.0.0",
   "private": true,
-  "files": ["index.html", "style.css", "app.js", "gestures.js", "image-io.js", "art.js", "detect.js", "i18n.js", "vendor/"],
+  "files": ["index.html", "favicon.ico", "style.css", "app.js", "gestures.js", "image-io.js", "art.js", "detect.js", "i18n.js", "vendor/"],
   "scripts": {
     "prepare": "node prepare.cjs",
     "test": "node test.cjs",

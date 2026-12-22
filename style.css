@@ -87,16 +87,15 @@ section,dialog{background:#fff;border:1px solid #e3e6dd;border-radius:24px;box-s
 @media (pointer:coarse){#hexColor{font-size:16px;width:100px}}
 #photo:active{cursor:grabbing}
 #compare,#status{position:absolute;border-radius:30px;font-size:13px;box-shadow:0 2px 7px #15222412}
-#compare{top:14px;right:14px;background:#fffffff0;padding:8px 14px;font-weight:600}
-#compare svg{width:16px;height:16px}
+#compare{bottom:14px;right:14px;width:40px;height:40px;padding:0;border-radius:50%;background:#fffffff0}
+#compare svg{width:18px;height:18px}
 #placement,#headHint{margin-bottom:12px}
 #headHint{display:flex;align-items:center;justify-content:center;height:42px;gap:8px;color:var(--green);font-size:14px;background:#f1f8f4;border-radius:11px}
 #headHint[hidden],#placement[hidden]{display:none}
 #placement button{gap:5px}
 #placement button[aria-pressed=true]{background:var(--green);color:white}
 #placement svg{width:16px;height:16px}
-#stage.right-corner #compare{left:14px;right:auto}
-#status{bottom:14px;left:50%;transform:translateX(-50%);padding:7px 14px;background:#122b25dd;color:white;text-align:center;width:max-content;max-width:95%}
+#status{bottom:62px;left:50%;transform:translateX(-50%);padding:7px 14px;background:#122b25dd;color:white;text-align:center;width:max-content;max-width:95%}
 .drag #stage{outline:4px dashed var(--green);outline-offset:-4px}
 .actions{gap:16px;flex:1;padding:16px 0 2px;color:var(--muted);font-size:14px}
 #uploadBtn,#restore{flex-shrink:0}
@@ -186,7 +185,8 @@ dialog button{width:100%}
   #mode{margin-top:18px}#mode button{height:36px;font-size:15px}.editor{display:flex;flex-direction:column}
   section{border-radius:19px}.preview{padding:10px}.actions{padding:12px 0 2px;font-size:13px}
   .primary{height:42px;font-size:15px}.panel{gap:20px}h2{font-size:18px}.title{padding-bottom:13px}
-  #compare{padding:6px 10px;top:10px;right:10px;font-size:12px}.tip{font-size:12px}
+  #compare{width:36px;height:36px;bottom:10px;right:10px}
+  #status{bottom:54px}.tip{font-size:12px}
   :is(:lang(es),:lang(pt),:lang(ru),:lang(fr),:lang(de),:lang(it)) h1{font-size:min(5.5vw,32px);letter-spacing:0}
   :is(:lang(es),:lang(pt),:lang(ru),:lang(fr),:lang(de),:lang(it)) h1 :is(.sprig,.star,.small){display:none}
 }
@@ -207,7 +207,7 @@ dialog button{width:100%}
   .language select{padding-right:21px;font-size:12px}
   .language::after{right:8px}
   .styles{font-size:11.5px}
-  #compare{font-size:11px;gap:4px;padding:5px 8px}
+  #compare svg{width:16px;height:16px}
   #headHint{line-height:1.25}
   .avatar{gap:8px}#shape{font-size:12px}#shape button{gap:4px;line-height:1.15}
 }
